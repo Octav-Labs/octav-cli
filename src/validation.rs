@@ -27,7 +27,7 @@ pub fn is_evm_address(address: &str) -> bool {
     address.len() == 42 && EVM_REGEX.is_match(address)
 }
 
-/// EVM addresses are lowercased; others (Solana, Tron, Starknet) are kept as given.
+/// EVM addresses are lowercased; others (Solana, Tron) are kept as given.
 pub fn normalize_address(address: &str) -> String {
     let evm = normalize_evm_address(address);
     if is_evm_address(&evm) {
@@ -94,7 +94,7 @@ pub fn validate_evm_address(addr: &str) -> Result<(), OctavError> {
 }
 
 /// Validate a value that is interpolated into the URL path (chain keys, bundle IDs,
-/// address book addresses, which may also be Starknet or Tron)
+/// address book addresses, which may also be Tron)
 pub fn validate_path_segment(kind: &str, value: &str) -> Result<(), OctavError> {
     if PATH_SEGMENT_REGEX.is_match(value) {
         Ok(())
